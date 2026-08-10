@@ -18,10 +18,9 @@ export default function LoginScreen() {
   const router = useRouter();
 
   const handleLogin = async () => {
-    console.log("📦 로그인 요청 데이터:", { userId, password });
     try {
       const response = await axios.post(
-        "http://192.168.219.111:8080/users/login" /*개인포트변경*/,
+        "http://192.168.219.111:8080/users/login",
         {
           userId,
           password,
@@ -31,8 +30,6 @@ export default function LoginScreen() {
       const data = response.data;
 
       if (data.success) {
-        console.log("✅ 로그인 성공:", data);
-
         const {
           userId,
           characterName,
@@ -41,7 +38,6 @@ export default function LoginScreen() {
           highestScore,
         } = data;
 
-        // 로그인 성공 → 게임 메인 페이지로 이동 + 데이터 전달
         router.replace({
           pathname: "/user/gamemain",
           params: {
@@ -55,7 +51,6 @@ export default function LoginScreen() {
 
         Alert.alert("로그인 성공", `환영합니다, ${userId}님!`);
       } else {
-        console.log("❌ 로그인 실패:", data.message);
         Alert.alert("로그인 실패", data.message);
       }
     } catch (error) {
@@ -66,7 +61,6 @@ export default function LoginScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* logo_image */}
       <Image
         source={require("../../assets/images/login_logo.png")}
         style={styles.logo}
@@ -88,19 +82,6 @@ export default function LoginScreen() {
           value={password}
           onChangeText={setPassword}
         />
-
-        {/*
-       <Pressable
-          onPress={() => console.log("비밀번호 찾기")}
-          style={({ pressed }) => pressed && { opacity: 0.8 }}
-        >
-          {({ pressed }) => (
-            <Text style={[styles.forgot, pressed && styles.forgotPressed]}>
-              비밀번호를 잊어버리셨나요?
-            </Text>
-          )}
-        </Pressable>
-      */}
 
         <View style={styles.buttonRow}>
           <Pressable
@@ -160,12 +141,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginTop: 10,
   },
-  /*forgot: {
-    fontSize: 12,
-    color: "#777",
-    textAlign: "right",
-   
-  },*/
   buttonRow: {
     flexDirection: "row",
     justifyContent: "space-between",

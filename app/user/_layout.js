@@ -1,4 +1,3 @@
-// app/user/_layout.js
 
 import { Stack } from "expo-router";
 

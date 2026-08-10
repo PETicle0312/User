@@ -237,8 +237,8 @@ const styles = StyleSheet.create({
     textAlign: "left",
     alignSelf: "flex-start",
     marginTop: 4,
-    marginLeft: 4, // ← 살짝 들여쓰기 느낌
-    maxWidth: "100%", // ← 부모를 넘지 않게
+    marginLeft: 4,
+    maxWidth: "100%",
   },
 
   tableHeader: {
@@ -268,7 +268,6 @@ const styles = StyleSheet.create({
     textAlign: "center",
     fontSize: 14,
   },
-  // ✅ 로그아웃 버튼 관련 스타일 추가
   logoutContainer: {
     flexDirection: "row",
     justifyContent: "flex-end",
